@@ -15,7 +15,7 @@ function HomePage({ cart, loadCart }) {
     console.log('useEffect');
 
     const getHomeData = async () => {
-      const urlPath = search ? `/api/products?search=${search}` : '/api/products'
+      const urlPath = search ? `/.netlify/functions/products?search=${search}` : '/.netlify/functions/products'
       const response = await axios.get(urlPath)
       setProducts(response.data)
     }

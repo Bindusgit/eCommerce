@@ -6,11 +6,9 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/api': {
-        target: 'http://localhost:3000'
-      },
-      '/images': {
-        target: 'http://localhost:3000'
+      '/.netlify/functions': {
+        target: 'http://localhost:8888',
+        changeOrigin: true
       }
     }
   }

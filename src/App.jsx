@@ -13,7 +13,7 @@ function App() {
   const [cart, setCart] = useState([]) //lifted up state from homepage
   
       const loadCart = async () => {
-      const response = await axios.get('/api/cart-items?expand=product')
+      const response = await axios.get('/.netlify/functions/cart-items?expand=product')
       setCart(response.data)
     }
 
@@ -26,7 +26,7 @@ function App() {
     <Routes>
       <Route index element={<HomePage cart={cart} loadCart={loadCart}/>} />
       <Route path="checkout" element={<CheckoutPage cart={cart} loadCart={loadCart}/>} />
-      <Route path="orders" element={<OrdersPage cart={cart} loadCart={loadCart} />} />} />
+      <Route path="orders" element={<OrdersPage cart={cart} loadCart={loadCart} />} />
       <Route path="/tracking/:orderId/:productId" element={<TrackingPage cart={cart}/>} />
     </Routes>
   )
